@@ -216,4 +216,17 @@ public class MusicXMLParser {
 
         return measures;
     }
+
+    //Extracts the divisions value from the MusicXML document
+    public int extractDivisions(Document document) {
+        NodeList divisionsElements = document.getElementsByTagName("divisions");
+
+        if (divisionsElements.getLength() == 0) {
+            return 0;
+        }
+
+        return Integer.parseInt(
+            divisionsElements.item(0).getTextContent()
+        );
+    }
 }

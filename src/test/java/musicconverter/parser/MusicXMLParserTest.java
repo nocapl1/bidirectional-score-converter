@@ -1,7 +1,6 @@
 package musicconverter.parser;
 
 import org.junit.jupiter.api.Test;
-import org.w3c.dom.Document;
 
 import musicconverter.model.Note;
 
@@ -10,6 +9,8 @@ import java.util.List;
 
 import musicconverter.model.Note;
 import java.util.List;
+
+import org.w3c.dom.*;
 
 import musicconverter.model.Measure;
 
@@ -114,5 +115,53 @@ public class MusicXMLParserTest {
             firstMeasure.getNotes().size());
 
         input.close();
+    }
+
+    @Test
+    public void testExtractParts() throws Exception {
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        FileInputStream input = new FileInputStream(
+            "MozartPianoSonata.musicxml"
+        );
+
+        Document document = parser.parse(input);
+
+        // Find all part definitions
+        NodeList parts = document.getElementsByTagName("score-part");
+
+        System.out.println("Total parts: " + parts.getLength());
+
+        // Display each part's name
+        for (int i = 0; i < parts.getLength(); i++) {
+
+            Element part = (Element) parts.item(i);
+
+            String id = part.getAttribute("id");
+
+            String name = part.getElementsByTagName("part-name")
+                    .item(0).getTextContent();
+
+            System.out.println("Part ID: " + id);
+            System.out.println("Part name: " + name);
+        }
+
+        input.close();
+    }
+
+    @Test
+    public void testExtractDivisions() throws Exception {
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        int divisions = parser.extractDivisions(document);
+
+        System.out.println("Divisions: " + divisions);
+
+        assertTrue(divisions > 0);
     }
 }
