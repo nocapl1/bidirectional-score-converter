@@ -8,6 +8,11 @@ import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 
+import musicconverter.parser.MusicXMLParser;
+import musicconverter.model.MusicXMLData;
+import org.w3c.dom.Document;
+import java.io.InputStream;
+
 @RestController //handles HTTP requests & returns responses
 @RequestMapping("/api") //Base URL
 
@@ -23,41 +28,16 @@ public class ConversionController {
 
     //Accepts post requests; sends data to server
     @PostMapping("/convert")
+    
+    public MusicXMLData convert(@RequestParam("file") MultipartFile file)
+            throws Exception {
 
-    //Look for request parameter file
-    //MultipartFile file; receives uploaded file
-    public ResponseEntity<Map<String, Object>> convert(@RequestParam("file") MultipartFile file) {
+        MusicXMLParser parser = new MusicXMLParser();
 
-        //If empty
-        if (file.isEmpty()){
+        InputStream inputStream = file.getInputStream();
 
-            //HTTP status 400 when fails
-            return ResponseEntity.badRequest().body(
-                    Map.of("error", "Please uplaod a file")
-            );
-        }
+        Document document = parser.parse(inputStream);
 
-        String filename = file.getOriginalFilename();
-
-        //File extention check
-        if (filename == null ||
-            !(filename.toLowerCase().endsWith(".xml") ||
-            filename.toLowerCase().endsWith(".musicxml"))){
-
-                return ResponseEntity.badRequest().body(
-                    Map.of("error", "Only XML and MusicXML files are supported")
-                );
-            }
-        
-        long filesize = file.getSize();
-
-        //HTTP status 200 when success
-        return ResponseEntity.ok(
-            Map.of(
-            "message", "File uploaded successfully",
-            "filename", filename,
-            "size", filesize
-            )
-        );
+        return parser.extractMusicXMLData(document);
     }
 }
