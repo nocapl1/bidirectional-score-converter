@@ -66,4 +66,22 @@ public class MusicXMLParserTest {
 
         input.close();
     }
+
+    @Test
+    public void testExtractKeySignature() throws Exception {
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        FileInputStream input = new FileInputStream(
+            "MozartPianoSonata.musicxml"
+        );
+
+        Document document = parser.parse(input);
+
+        int fifths = parser.extractKeySignature(document);
+
+        System.out.println("Key signature fifths: " + fifths);
+
+        input.close();
+    }
 }

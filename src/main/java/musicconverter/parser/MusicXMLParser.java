@@ -105,4 +105,27 @@ public class MusicXMLParser {
 
         return notes;
     }
+
+    //Extracts the key signature from the MusicXML
+    public int extractKeySignature(Document document) {
+
+        //Find key element
+        NodeList keyElements = document.getElementsByTagName("key");
+
+        //Check if a key signature
+        if (keyElements.getLength() == 0) {
+            return 0;
+        }
+
+        Element key = (Element) keyElements.item(0);
+
+        //Get the number of sharps/flats
+        NodeList fifthsElements = key.getElementsByTagName("fifths");
+
+        if (fifthsElements.getLength() == 0) {
+            return 0;
+        }
+
+        return Integer.parseInt(fifthsElements.item(0).getTextContent());
+    }
 }
