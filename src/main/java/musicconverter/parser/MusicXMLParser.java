@@ -229,4 +229,26 @@ public class MusicXMLParser {
             divisionsElements.item(0).getTextContent()
         );
     }
+
+    //Extracts the time signature from the MusicXML document
+    public int[] extractTimeSignature(Document document) {
+
+        NodeList timeElements = document.getElementsByTagName("time");
+
+        if (timeElements.getLength() == 0) {
+            return new int[]{4, 4};
+        }
+
+        Element time = (Element) timeElements.item(0);
+
+        int beats = Integer.parseInt(
+            time.getElementsByTagName("beats").item(0).getTextContent()
+        );
+
+        int beatType = Integer.parseInt(
+            time.getElementsByTagName("beat-type").item(0).getTextContent()
+        );
+
+        return new int[]{beats, beatType};
+    }
 }

@@ -164,4 +164,22 @@ public class MusicXMLParserTest {
 
         assertTrue(divisions > 0);
     }
+
+    @Test
+    public void testExtractTimeSignature() throws Exception {
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        int[] timeSignature = parser.extractTimeSignature(document);
+
+        System.out.println(
+            "Time Signature: " + timeSignature[0] + "/" + timeSignature[1]
+        );
+
+        assertTrue(timeSignature[0] > 0);
+        assertTrue(timeSignature[1] > 0);
+    }
 }
