@@ -6,6 +6,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
+
 @RestController //handles HTTP requests & returns responses
 @RequestMapping("/api") //Base URL
 
@@ -24,15 +26,38 @@ public class ConversionController {
 
     //Look for request parameter file
     //MultipartFile file; receives uploaded file
-    public Map<String, Object> convert(@RequestParam("file") MultipartFile file) {
+    public ResponseEntity<Map<String, Object>> convert(@RequestParam("file") MultipartFile file) {
+
+        //If empty
+        if (file.isEmpty()){
+
+            //HTTP status 400 when fails
+            return ResponseEntity.badRequest().body(
+                    Map.of("error", "Please uplaod a file")
+            );
+        }
 
         String filename = file.getOriginalFilename();
+
+        //File extention check
+        if (filename == null ||
+            !(filename.toLowerCase().endsWith(".xml") ||
+            filename.toLowerCase().endsWith(".musicxml"))){
+
+                return ResponseEntity.badRequest().body(
+                    Map.of("error", "Only XML and MusicXML files are supported")
+                );
+            }
+        
         long filesize = file.getSize();
 
-        return Map.of(
+        //HTTP status 200 when success
+        return ResponseEntity.ok(
+            Map.of(
             "message", "File uploaded successfully",
             "filename", filename,
             "size", filesize
+            )
         );
     }
 }
