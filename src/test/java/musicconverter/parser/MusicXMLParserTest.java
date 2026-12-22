@@ -11,6 +11,8 @@ import java.util.List;
 import musicconverter.model.Note;
 import java.util.List;
 
+import musicconverter.model.Measure;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MusicXMLParserTest {
@@ -81,6 +83,35 @@ public class MusicXMLParserTest {
         int fifths = parser.extractKeySignature(document);
 
         System.out.println("Key signature fifths: " + fifths);
+
+        input.close();
+    }
+
+    @Test
+    public void testExtractMeasures() throws Exception {
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        FileInputStream input = new FileInputStream(
+            "MozartPianoSonata.musicxml"
+        );
+
+        Document document = parser.parse(input);
+
+        List<Measure> measures = parser.extractMeasures(document);
+
+        //Check that measures were extracted
+        assertNotNull(measures);
+        assertFalse(measures.isEmpty());
+
+        //Display measure information
+        System.out.println("Total measures: " + measures.size());
+
+        Measure firstMeasure = measures.get(0);
+
+        System.out.println("First measure number: " + firstMeasure.getNumber());
+        System.out.println("Notes in first measure: " +
+            firstMeasure.getNotes().size());
 
         input.close();
     }

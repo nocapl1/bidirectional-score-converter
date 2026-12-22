@@ -10,6 +10,8 @@ import musicconverter.model.Note;
 import java.util.ArrayList;
 import java.util.List;
 
+import musicconverter.model.Measure;
+
 public class MusicXMLParser {
 
     //Receive contents of uploaded file
@@ -127,5 +129,91 @@ public class MusicXMLParser {
         }
 
         return Integer.parseInt(fifthsElements.item(0).getTextContent());
+    }
+
+    //Extracts measures and their notes from the MusicXML
+    public List<Measure> extractMeasures(Document document) {
+
+        List<Measure> measures = new ArrayList<>();
+
+        //Find all measure elements
+        NodeList measureElements = document.getElementsByTagName("measure");
+
+        //Loop through each measure
+        for (int i = 0; i < measureElements.getLength(); i++) {
+
+            Element measureElement = (Element) measureElements.item(i);
+
+            //Get the measure number
+            String numberText = measureElement.getAttribute("number");
+            int number = Integer.parseInt(numberText);
+
+            List<Note> notes = new ArrayList<>();
+
+            //Find note elements directly inside this measure
+            NodeList children = measureElement.getChildNodes();
+
+            for (int j = 0; j < children.getLength(); j++) {
+
+                Node child = children.item(j);
+
+                if (child.getNodeType() == Node.ELEMENT_NODE &&
+                    child.getNodeName().equals("note")) {
+
+                    Element noteElement = (Element) child;
+
+                    boolean rest = noteElement.getElementsByTagName("rest").getLength() > 0;
+
+                    String step = null;
+                    int alter = 0;
+                    int octave = 0;
+
+                    if (!rest) {
+
+                        Element pitch = (Element) noteElement
+                                .getElementsByTagName("pitch").item(0);
+
+                        step = pitch.getElementsByTagName("step")
+                                .item(0).getTextContent();
+
+                        if (pitch.getElementsByTagName("alter").getLength() > 0) {
+                            alter = Integer.parseInt(
+                                pitch.getElementsByTagName("alter")
+                                    .item(0).getTextContent()
+                            );
+                        }
+
+                        octave = Integer.parseInt(
+                            pitch.getElementsByTagName("octave")
+                                .item(0).getTextContent()
+                        );
+                    }
+
+                    int duration = 0;
+
+                    if (noteElement.getElementsByTagName("duration").getLength() > 0) {
+                        duration = Integer.parseInt(
+                            noteElement.getElementsByTagName("duration")
+                                .item(0).getTextContent()
+                        );
+                    }
+
+                    String type = null;
+
+                    if (noteElement.getElementsByTagName("type").getLength() > 0) {
+                        type = noteElement.getElementsByTagName("type")
+                                .item(0).getTextContent();
+                    }
+
+                    Note note = new Note(step, alter, octave, duration, type, rest);
+
+                    notes.add(note);
+                }
+            }
+
+            measures.add(new Measure(number, notes));
+        }
+
+        return measures;
     }
 }
