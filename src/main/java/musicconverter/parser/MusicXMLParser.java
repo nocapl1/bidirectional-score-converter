@@ -6,6 +6,10 @@ import javax.xml.parsers.*;
 import java.io.*;
 import org.xml.sax.*;
 
+import musicconverter.model.Note;
+import java.util.ArrayList;
+import java.util.List;
+
 public class MusicXMLParser {
 
     //Receive contents of uploaded file
@@ -36,4 +40,69 @@ public class MusicXMLParser {
         return document;
     }
 
+    //Extracts all notes from the MusicXML document
+    public List<Note> extractNotes(Document document) {
+
+        List<Note> notes = new ArrayList<>();
+
+        //Find note elements
+        NodeList noteElements = document.getElementsByTagName("note");
+
+        //Loops through each note
+        for (int i = 0; i < noteElements.getLength(); i++) {
+
+            Element noteElement = (Element) noteElements.item(i);
+
+            //If there is a rest
+            boolean rest = noteElement.getElementsByTagName("rest").getLength() > 0;
+
+            String step = null;
+            int alter = 0;
+            int octave = 0;
+
+            //Otherwise, not rest, get element
+            if (!rest) {
+
+                //Extract pitch information:step, alter, and octave
+                Element pitch = (Element) noteElement.getElementsByTagName("pitch").item(0);
+
+                step = pitch.getElementsByTagName("step").item(0).getTextContent();
+
+                //Alter is optional in MusicXML
+                if (pitch.getElementsByTagName("alter").getLength() > 0) {
+                    alter = Integer.parseInt(
+                        pitch.getElementsByTagName("alter").item(0).getTextContent()
+                    );
+                }
+
+                octave = Integer.parseInt(
+                    pitch.getElementsByTagName("octave").item(0).getTextContent()
+                );
+            }
+
+            //Extract duration
+            int duration = 0;
+
+            if (noteElement.getElementsByTagName("duration").getLength() > 0) {
+                duration = Integer.parseInt(
+                    noteElement.getElementsByTagName("duration").item(0).getTextContent()
+                );
+            }
+
+            //Extract note type
+            String type = null;
+
+            if (noteElement.getElementsByTagName("type").getLength() > 0) {
+                type = noteElement.getElementsByTagName("type").item(0).getTextContent();
+            }
+
+            //Create a Note object
+            Note note = new Note(step, alter, octave, duration, type, rest);
+
+            //Adds to list
+            notes.add(note);
+        }
+
+        return notes;
+    }
 }
