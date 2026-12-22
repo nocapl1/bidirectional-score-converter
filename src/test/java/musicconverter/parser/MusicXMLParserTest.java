@@ -14,6 +14,8 @@ import org.w3c.dom.*;
 
 import musicconverter.model.Measure;
 
+import musicconverter.model.MusicXMLData;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MusicXMLParserTest {
@@ -181,5 +183,28 @@ public class MusicXMLParserTest {
 
         assertTrue(timeSignature[0] > 0);
         assertTrue(timeSignature[1] > 0);
+    }
+
+    @Test
+    public void testExtractMusicXMLData() throws Exception {
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        MusicXMLData data = parser.extractMusicXMLData(document);
+
+        System.out.println("Total measures: " + data.getMeasures().size());
+        System.out.println("Key signature: " + data.getKeySignature());
+        System.out.println("Divisions: " + data.getDivisions());
+        System.out.println(
+            "Time signature: " + data.getBeats() + "/" + data.getBeatType()
+        );
+
+        assertFalse(data.getMeasures().isEmpty());
+        assertTrue(data.getDivisions() > 0);
+        assertTrue(data.getBeats() > 0);
+        assertTrue(data.getBeatType() > 0);
     }
 }

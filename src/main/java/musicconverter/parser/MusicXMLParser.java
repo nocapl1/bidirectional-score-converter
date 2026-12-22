@@ -11,6 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import musicconverter.model.Measure;
+import musicconverter.model.MusicXMLData;
+
+import musicconverter.model.MusicXMLData;
 
 public class MusicXMLParser {
 
@@ -250,5 +253,25 @@ public class MusicXMLParser {
         );
 
         return new int[]{beats, beatType};
+    }
+
+    //Extracts all relevant info from the MusicXML
+    public MusicXMLData extractMusicXMLData(Document document) {
+
+        List<Measure> measures = extractMeasures(document);
+        int keySignature = extractKeySignature(document);
+        int divisions = extractDivisions(document);
+
+        int[] timeSignature = extractTimeSignature(document);
+        int beats = timeSignature[0];
+        int beatType = timeSignature[1];
+
+        return new MusicXMLData(
+            measures,
+            keySignature,
+            divisions,
+            beats,
+            beatType
+        );
     }
 }
