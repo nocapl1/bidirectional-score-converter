@@ -9,9 +9,13 @@ public class Note {
     private String type; //note type
     private boolean rest;
     private boolean chord;
+    private boolean tieStart;
+private boolean tieStop;
 
     //Constructor
-    public Note(String step, int alter, int octave, int duration, String type, boolean rest, boolean chord) {
+    public Note(String step, int alter, int octave,
+            int duration, String type, boolean rest,
+            boolean chord, boolean tieStart, boolean tieStop) {
 
         this.step = step;
         this.alter = alter;
@@ -20,6 +24,8 @@ public class Note {
         this.type = type;
         this.rest = rest;
         this.chord = chord;
+        this.tieStart = tieStart;
+        this.tieStop = tieStop;
     }
 
     //Getters
@@ -51,6 +57,14 @@ public class Note {
         return chord;
     }
 
+    public boolean isTieStart() {
+        return tieStart;
+    }
+
+    public boolean isTieStop() {
+        return tieStop;
+    }
+
     //Setters
     public void setStep(String step) {
         this.step = step;
@@ -78,5 +92,13 @@ public class Note {
 
     public void setChord(boolean chord) {
         this.chord = chord;
+    }
+
+    public void setTieStart(boolean tieStart) {
+        this.tieStart = tieStart;
+    }
+
+    public void setTieStop(boolean tieStop) {
+        this.tieStop = tieStop;
     }
 }

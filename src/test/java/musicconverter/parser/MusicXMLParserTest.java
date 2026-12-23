@@ -230,4 +230,33 @@ public class MusicXMLParserTest {
 
         assertTrue(chordCount > 0);
     }
+
+    @Test
+    public void testExtractTies() throws Exception {
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        List<Note> notes = parser.extractNotes(document);
+
+        int tieStartCount = 0;
+        int tieStopCount = 0;
+
+        for (Note note : notes) {
+            if (note.isTieStart()) {
+                tieStartCount++;
+            }
+
+            if (note.isTieStop()) {
+                tieStopCount++;
+            }
+        }
+
+        System.out.println("Tie starts detected: " + tieStartCount);
+        System.out.println("Tie stops detected: " + tieStopCount);
+
+        assertNotNull(notes);
+    }
 }

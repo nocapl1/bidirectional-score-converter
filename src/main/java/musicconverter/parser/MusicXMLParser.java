@@ -13,8 +13,6 @@ import java.util.List;
 import musicconverter.model.Measure;
 import musicconverter.model.MusicXMLData;
 
-import musicconverter.model.MusicXMLData;
-
 public class MusicXMLParser {
 
     //Receive contents of uploaded file
@@ -104,7 +102,39 @@ public class MusicXMLParser {
             //Create a Note object
             boolean chord = noteElement.getElementsByTagName("chord").getLength() > 0;
 
-            Note note = new Note(step, alter, octave, duration, type, rest, chord);
+            boolean tieStart = false;
+            boolean tieStop = false;
+
+            NodeList tieElements = noteElement.getElementsByTagName("tie");
+
+            for (int j = 0; j < tieElements.getLength(); j++) {
+                Element tie = (Element) tieElements.item(j);
+                String tieType = tie.getAttribute("type");
+
+                if (tieType.equals("start")) {
+                    tieStart = true;
+                } else if (tieType.equals("stop")) {
+                    tieStop = true;
+                }
+            }
+
+            NodeList tiedElements = noteElement.getElementsByTagName("tied");
+
+            for (int j = 0; j < tiedElements.getLength(); j++) {
+                Element tied = (Element) tiedElements.item(j);
+                String tiedType = tied.getAttribute("type");
+
+                if (tiedType.equals("start")) {
+                    tieStart = true;
+                } else if (tiedType.equals("stop")) {
+                    tieStop = true;
+                }
+            }
+
+            Note note = new Note(
+                step, alter, octave, duration, type, rest,
+                chord, tieStart, tieStop
+            );
 
             //Adds to list
             notes.add(note);
@@ -212,7 +242,39 @@ public class MusicXMLParser {
 
                     boolean chord = noteElement.getElementsByTagName("chord").getLength() > 0;
 
-                    Note note = new Note(step, alter, octave, duration, type, rest, chord);
+                    boolean tieStart = false;
+                    boolean tieStop = false;
+
+                    NodeList tieElements = noteElement.getElementsByTagName("tie");
+
+                    for (int k = 0; k < tieElements.getLength(); k++) {
+                        Element tie = (Element) tieElements.item(k);
+                        String tieType = tie.getAttribute("type");
+
+                        if (tieType.equals("start")) {
+                            tieStart = true;
+                        } else if (tieType.equals("stop")) {
+                            tieStop = true;
+                        }
+                    }
+
+                    NodeList tiedElements = noteElement.getElementsByTagName("tied");
+
+                    for (int k = 0; k < tiedElements.getLength(); k++) {
+                        Element tied = (Element) tiedElements.item(k);
+                        String tiedType = tied.getAttribute("type");
+
+                        if (tiedType.equals("start")) {
+                            tieStart = true;
+                        } else if (tiedType.equals("stop")) {
+                            tieStop = true;
+                        }
+                    }
+
+                    Note note = new Note(
+                        step, alter, octave, duration, type, rest,
+                        chord, tieStart, tieStop
+                    );
 
                     notes.add(note);
                 }
