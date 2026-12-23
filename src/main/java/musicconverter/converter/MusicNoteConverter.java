@@ -2,35 +2,77 @@ package musicconverter.converter;
 
 import musicconverter.model.Note;
 
-//Combines all 3 components
 public class MusicNoteConverter {
 
     private PitchConverter pitchConverter;
     private KeySignatureConverter keySignatureConverter;
     private ScaleDegreeConverter scaleDegreeConverter;
+    private OctaveConverter octaveConverter;
+    private RhythmConverter rhythmConverter;
+    private NoteFormatter noteFormatter;
 
     public MusicNoteConverter() {
+
         this.pitchConverter = new PitchConverter();
         this.keySignatureConverter = new KeySignatureConverter();
         this.scaleDegreeConverter = new ScaleDegreeConverter();
+        this.octaveConverter = new OctaveConverter();
+        this.rhythmConverter = new RhythmConverter();
+        this.noteFormatter = new NoteFormatter();
     }
 
+    //Convert a note into its scale degree
     public int convertNote(Note note, int fifths) {
 
-        //if the note is a rest
         if (note.isRest()) {
             return -1;
         }
 
-        //Convert MusicXML note into MIDI
         int noteMidi = pitchConverter.toMidi(note);
-
-        //Get the tonic MIDI number from key signature
         int tonicMidi = keySignatureConverter.getTonicMidi(fifths);
 
-        //Convert the MIDI pitch into a scale degree
         return scaleDegreeConverter.getScaleDegree(
             noteMidi, tonicMidi
+        );
+    }
+
+    //Convert a complete MusicXML note into jianpu
+    public String convertToJianpu(
+            Note note, int fifths, int divisions) {
+
+        //Handle rests
+        if (note.isRest()) {
+
+            String rhythmType = rhythmConverter.getRestRhythmType(
+                note.getDuration(), divisions
+            );
+
+            return noteFormatter.formatRest(rhythmType);
+        }
+
+        //Calculate the scale degree
+        int scaleDegree = convertNote(note, fifths);
+
+        //Chromatic notes
+        if (scaleDegree == -1) {
+            throw new IllegalArgumentException(
+                "Chromatic notes are not supported yet."
+            );
+        }
+
+        //Calculate octave difference
+        int octaveDifference = octaveConverter.getOctaveDifference(
+            note.getOctave()
+        );
+
+        //Calculate rhythm
+        String rhythmType = rhythmConverter.getRhythmType(
+            note.getDuration(), divisions
+        );
+
+        //Combine everything into one jianpu symbol
+        return noteFormatter.formatNote(
+            scaleDegree, octaveDifference, rhythmType
         );
     }
 }
