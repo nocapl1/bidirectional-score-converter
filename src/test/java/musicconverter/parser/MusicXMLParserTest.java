@@ -7,9 +7,6 @@ import musicconverter.model.Note;
 import java.io.FileInputStream;
 import java.util.List;
 
-import musicconverter.model.Note;
-import java.util.List;
-
 import org.w3c.dom.*;
 
 import musicconverter.model.Measure;
@@ -258,5 +255,55 @@ public class MusicXMLParserTest {
         System.out.println("Tie stops detected: " + tieStopCount);
 
         assertNotNull(notes);
+    }
+
+    @Test
+    public void testExtractChordsFromMeasures() throws Exception {
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        MusicXMLData data = parser.extractMusicXMLData(document);
+
+        int chordCount = 0;
+
+        for (Measure measure : data.getMeasures()) {
+            for (Note note : measure.getNotes()) {
+                if (note.isChord()) {
+                    chordCount++;
+                }
+            }
+        }
+
+        System.out.println("Chord notes in measures: " + chordCount);
+
+        assertTrue(chordCount > 0);
+    }
+
+    @Test
+    public void testMeasureNoteCount() throws Exception {
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        List<Note> allNotes = parser.extractNotes(document);
+        MusicXMLData data = parser.extractMusicXMLData(document);
+
+        int measureNoteCount = 0;
+
+        for (Measure measure : data.getMeasures()) {
+            measureNoteCount += measure.getNotes().size();
+        }
+
+        System.out.println("Notes from extractNotes(): " + allNotes.size());
+        System.out.println("Notes from measures: " + measureNoteCount);
+
+        assertEquals(allNotes.size(), measureNoteCount);
     }
 }
