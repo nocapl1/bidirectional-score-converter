@@ -102,7 +102,9 @@ public class MusicXMLParser {
             }
 
             //Create a Note object
-            Note note = new Note(step, alter, octave, duration, type, rest);
+            boolean chord = noteElement.getElementsByTagName("chord").getLength() > 0;
+
+            Note note = new Note(step, alter, octave, duration, type, rest, chord);
 
             //Adds to list
             notes.add(note);
@@ -208,7 +210,9 @@ public class MusicXMLParser {
                                 .item(0).getTextContent();
                     }
 
-                    Note note = new Note(step, alter, octave, duration, type, rest);
+                    boolean chord = noteElement.getElementsByTagName("chord").getLength() > 0;
+
+                    Note note = new Note(step, alter, octave, duration, type, rest, chord);
 
                     notes.add(note);
                 }

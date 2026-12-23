@@ -207,4 +207,27 @@ public class MusicXMLParserTest {
         assertTrue(data.getBeats() > 0);
         assertTrue(data.getBeatType() > 0);
     }
+
+    @Test
+    public void testExtractChords() throws Exception {
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new FileInputStream("MozartPianoSonata.musicxml")
+        );
+
+        List<Note> notes = parser.extractNotes(document);
+
+        int chordCount = 0;
+
+        for (Note note : notes) {
+            if (note.isChord()) {
+                chordCount++;
+            }
+        }
+
+        System.out.println("Chord notes detected: " + chordCount);
+
+        assertTrue(chordCount > 0);
+    }
 }

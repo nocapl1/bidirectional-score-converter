@@ -8,10 +8,10 @@ public class Note {
     private int duration;
     private String type; //note type
     private boolean rest;
+    private boolean chord;
 
     //Constructor
-    public Note(String step, int alter, int octave,
-                int duration, String type, boolean rest) {
+    public Note(String step, int alter, int octave, int duration, String type, boolean rest, boolean chord) {
 
         this.step = step;
         this.alter = alter;
@@ -19,6 +19,7 @@ public class Note {
         this.duration = duration;
         this.type = type;
         this.rest = rest;
+        this.chord = chord;
     }
 
     //Getters
@@ -46,6 +47,10 @@ public class Note {
         return rest;
     }
 
+    public boolean isChord() {
+        return chord;
+    }
+
     //Setters
     public void setStep(String step) {
         this.step = step;
@@ -71,4 +76,7 @@ public class Note {
         this.rest = rest;
     }
 
+    public void setChord(boolean chord) {
+        this.chord = chord;
+    }
 }
