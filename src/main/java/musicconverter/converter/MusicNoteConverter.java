@@ -37,8 +37,29 @@ public class MusicNoteConverter {
     }
 
     //Convert a complete MusicXML note into jianpu
+//Convert a complete MusicXML note into jianpu
     public String convertToJianpu(
             Note note, int fifths, int divisions) {
+
+        //Handle grace notes first
+        if (note.isGrace()) {
+
+            int scaleDegree = convertNote(note, fifths);
+
+            if (scaleDegree == -1) {
+                throw new IllegalArgumentException(
+                    "Chromatic grace notes are not supported yet."
+                );
+            }
+
+            int octaveDifference = octaveConverter.getOctaveDifference(
+                note.getOctave()
+            );
+
+            return noteFormatter.formatGraceNote(
+                scaleDegree, octaveDifference
+            );
+        }
 
         //Handle rests
         if (note.isRest()) {

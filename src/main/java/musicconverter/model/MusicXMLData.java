@@ -38,4 +38,8 @@ public class MusicXMLData {
     public int getBeatType() {
         return beatType;
     }
+
+    public void setKeySignature(int keySignature) {
+        this.keySignature = keySignature;
+    }
 }

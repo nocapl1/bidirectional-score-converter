@@ -77,4 +77,11 @@ public class NoteFormatter {
 
         return formatNote(0, 0, rhythmType);
     }
+
+    public String formatGraceNote(int scaleDegree, int octaveDifference) {
+
+        String note = formatNote(scaleDegree, octaveDifference, "quarter");
+
+        return "(" + note + ")";
+    }
 }

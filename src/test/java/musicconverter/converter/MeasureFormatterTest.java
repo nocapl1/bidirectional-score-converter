@@ -78,4 +78,17 @@ public class MeasureFormatterTest {
 
         assertEquals("", result);
     }
+
+    @Test
+    public void testFormatAllMeasures() {
+
+        List<List<String>> allMeasures = List.of(
+            List.of("1", "2", "3", "4"),
+            List.of("5", "6", "7", "1")
+        );
+
+        String result = formatter.formatAllMeasures(allMeasures);
+
+        assertEquals("1 2 3 4 | 5 6 7 1", result);
+    }
 }

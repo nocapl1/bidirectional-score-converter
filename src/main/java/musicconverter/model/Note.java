@@ -1,21 +1,22 @@
+
 package musicconverter.model;
 
 public class Note {
 
-    private String step; //music note letter
-    private int alter; //flat & sharps adjustment
+    private String step;
+    private int alter;
     private int octave;
     private int duration;
-    private String type; //note type
+    private String type;
     private boolean rest;
     private boolean chord;
     private boolean tieStart;
-private boolean tieStop;
+    private boolean tieStop;
+    private boolean grace;
 
-    //Constructor
     public Note(String step, int alter, int octave,
-            int duration, String type, boolean rest,
-            boolean chord, boolean tieStart, boolean tieStop) {
+                int duration, String type, boolean rest,
+                boolean chord, boolean tieStart, boolean tieStop) {
 
         this.step = step;
         this.alter = alter;
@@ -26,9 +27,9 @@ private boolean tieStop;
         this.chord = chord;
         this.tieStart = tieStart;
         this.tieStop = tieStop;
+        this.grace = false;
     }
 
-    //Getters
     public String getStep() {
         return step;
     }
@@ -65,7 +66,10 @@ private boolean tieStop;
         return tieStop;
     }
 
-    //Setters
+    public boolean isGrace() {
+        return grace;
+    }
+
     public void setStep(String step) {
         this.step = step;
     }
@@ -100,5 +104,9 @@ private boolean tieStop;
 
     public void setTieStop(boolean tieStop) {
         this.tieStop = tieStop;
+    }
+
+    public void setGrace(boolean grace) {
+        this.grace = grace;
     }
 }
