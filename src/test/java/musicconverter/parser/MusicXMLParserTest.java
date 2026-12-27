@@ -306,4 +306,63 @@ public class MusicXMLParserTest {
 
         assertEquals(allNotes.size(), measureNoteCount);
     }
+
+    @Test
+    public void testDetectTieStartAndStop() throws Exception {
+
+        String xml =
+            "<?xml version=\"1.0\"?>"
+            + "<score-partwise>"
+            + "<part id=\"P1\">"
+            + "<measure number=\"1\">"
+
+            //First note: tie starts
+            + "<note>"
+            + "<pitch><step>C</step><octave>4</octave></pitch>"
+            + "<duration>8</duration>"
+            + "<tie type=\"start\"/>"
+            + "</note>"
+
+            //Second note: tie stops
+            + "<note>"
+            + "<pitch><step>C</step><octave>4</octave></pitch>"
+            + "<duration>8</duration>"
+            + "<tie type=\"stop\"/>"
+            + "</note>"
+
+            + "</measure>"
+            + "</part>"
+            + "</score-partwise>";
+
+        MusicXMLParser parser = new MusicXMLParser();
+
+        Document document = parser.parse(
+            new java.io.ByteArrayInputStream(
+                xml.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+            )
+        );
+
+        List<Note> notes = parser.extractNotes(document);
+
+        assertEquals(2, notes.size());
+
+        assertTrue(notes.get(0).isTieStart());
+        assertFalse(notes.get(0).isTieStop());
+
+        assertFalse(notes.get(1).isTieStart());
+        assertTrue(notes.get(1).isTieStop());
+
+        //Also verify tie detection inside extracted measures
+        List<Measure> measures = parser.extractMeasures(document);
+
+        assertEquals(1, measures.size());
+
+        List<Note> measureNotes = measures.get(0).getNotes();
+
+        assertEquals(2, measureNotes.size());
+
+        assertTrue(measureNotes.get(0).isTieStart());
+        assertTrue(measureNotes.get(1).isTieStop());
+        System.out.println("Tie start and stop detected successfully!");
+    }
 }

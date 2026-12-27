@@ -32,17 +32,17 @@ public class JianpuConverter {
             List<String> convertedNotes = new ArrayList<>();
             List<Note> chordNotes = new ArrayList<>();
 
-            // Process each note in the measure
+            //Process each note in the measure
             for (Note note : measure.getNotes()) {
 
-                // Check if this note belongs to a chord
+                //Check if this note belongs to a chord
                 if (note.isChord()) {
 
                     chordNotes.add(note);
 
                 } else {
 
-                    // Finish the previous group if one exists
+                    //Finish the previous group if one exists
                     if (!chordNotes.isEmpty()) {
 
                         if (chordNotes.size() > 1) {
@@ -63,12 +63,12 @@ public class JianpuConverter {
                         chordNotes.clear();
                     }
 
-                    // Start a new group with this note
+                    //Start a new group with this note
                     chordNotes.add(note);
                 }
             }
 
-            // Finish the last group in the measure
+            //Finish the last group in the measure
             if (!chordNotes.isEmpty()) {
 
                 if (chordNotes.size() > 1) {
@@ -90,11 +90,11 @@ public class JianpuConverter {
             allMeasures.add(convertedNotes);
         }
 
-        // Combine all measures with bar lines
+        //Combine all measures with bar lines
         return measureFormatter.formatAllMeasures(allMeasures);
     }
 
-    // Convert multiple simultaneous notes into one chord
+    //Convert multiple simultaneous notes into one chord
     private String convertChord(
             List<Note> chordNotes, int fifths, int divisions) {
 
