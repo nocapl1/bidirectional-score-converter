@@ -136,10 +136,12 @@ public class MusicXMLParser {
                 chord, tieStart, tieStop
             );
 
+            note.setChord(chord);
+            
             boolean grace = noteElement.getElementsByTagName("grace").getLength() > 0;
 
             note.setGrace(grace);
-            
+
             //Adds to list
             notes.add(note);
         }
@@ -279,6 +281,8 @@ public class MusicXMLParser {
                         step, alter, octave, duration, type, rest,
                         chord, tieStart, tieStop
                     );
+
+                    note.setChord(chord);
 
                     boolean grace = noteElement.getElementsByTagName("grace").getLength() > 0;
 
